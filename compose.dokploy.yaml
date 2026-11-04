@@ -7,6 +7,7 @@ services:
       DATABASE_URL: ${DOCKER_DATABASE_URL:-${DATABASE_URL}}
       STARTUP_SETUP: "false"
       RUN_EMAIL_WORKER: "false"
+      HEALTH_CHECK_TOKEN: ${HEALTH_CHECK_TOKEN:-}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL}
       SITE_URL: ${SITE_URL}
@@ -38,6 +39,8 @@ services:
     image: ${APP_IMAGE:-ghcr.io/macm18/resume-st:latest}
     pull_policy: always
     command: ["npm", "run", "worker"]
+    healthcheck:
+      disable: true
     environment:
       DATABASE_URL: ${DOCKER_DATABASE_URL:-${DATABASE_URL}}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL}
@@ -61,6 +64,8 @@ services:
     environment:
       DATABASE_URL: ${DOCKER_DATABASE_URL:-${DATABASE_URL}}
     command: ["npm", "run", "setup"]
+    healthcheck:
+      disable: true
   migrate:
     image: ${APP_IMAGE:-ghcr.io/macm18/resume-st:latest}
     pull_policy: always
@@ -68,6 +73,8 @@ services:
     environment:
       DATABASE_URL: ${DOCKER_DATABASE_URL:-${DATABASE_URL}}
     command: ["npm", "run", "db:migrate"]
+    healthcheck:
+      disable: true
     profiles: ["tools"]
   seed:
     extends: migrate
